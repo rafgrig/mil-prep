@@ -17,5 +17,31 @@ function binarySearch(list, item) {
     }
 }
 
-console.log(binarySearch([42],
-    42))
+// console.log(binarySearch([42],
+//     42))
+
+//Recursive functions
+
+function factorial(num = 1, total = 1) {
+    if (num > 1) return factorial(num - 1, total * num)
+    return total
+}
+console.log(factorial(5))
+
+// function findElement(arr, element, i = 0, j = 0) {
+//     if (arr[i] === element) {
+//         return arr[i]
+//     } else return findElement(arr, element, i + 1, j)
+
+//     if (arr[i][j] === element) {
+//         return arr
+//     }
+// }
+
+function recursiveSum(arr) {
+    let arr2 = [...arr]
+    if (arr.length === 1) return arr[0]
+    else return arr2.shift() + recursiveSum(arr2) // when u write arr2.shift() u can use as a numbr or whatever the first element was, and it is automaticly removes the element from the array
+}
+
+console.log(recursiveSum([1, 2]))
