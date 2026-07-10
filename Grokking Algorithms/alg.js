@@ -1,3 +1,12 @@
+// function findElement(arr, element, i = 0, j = 0) {
+//     if (arr[i] === element) {
+//         return arr[i]
+//     } else return findElement(arr, element, i + 1, j)
+
+//     if (arr[i][j] === element) {
+//         return arr
+//     }
+// }
 function binarySearch(list, item) {
     let low = 0
     let high = list.length - 1
@@ -26,17 +35,9 @@ function factorial(num = 1, total = 1) {
     if (num > 1) return factorial(num - 1, total * num)
     return total
 }
-console.log(factorial(5))
+// console.log(factorial(5))
 
-// function findElement(arr, element, i = 0, j = 0) {
-//     if (arr[i] === element) {
-//         return arr[i]
-//     } else return findElement(arr, element, i + 1, j)
 
-//     if (arr[i][j] === element) {
-//         return arr
-//     }
-// }
 
 function recursiveSum(arr) {
     let arr2 = [...arr]
@@ -44,4 +45,20 @@ function recursiveSum(arr) {
     else return arr2.shift() + recursiveSum(arr2) // when u write arr2.shift() u can use as a numbr or whatever the first element was, and it is automaticly removes the element from the array
 }
 
-console.log(recursiveSum([1, 2]))
+function countItems(arr, count = 0) {
+    if (!arr[count]) return count
+    else return countItems(arr, count + 1)
+}
+
+// console.log(countItems([1, 2, 3]))
+
+function findMax(arr, max) {
+    let arr2 = [...arr]
+    let first = arr2.shift()
+    let maximum = first >= arr2[0] ? first : arr2[0]
+    maximum = max > maximum ? max : maximum
+    if (arr2.length === 1) return maximum
+    else return findMax(arr2, maximum)
+}
+
+// console.log(findMax([14, 1, 1, 12, 1, 15345345]))
