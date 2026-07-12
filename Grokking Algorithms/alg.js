@@ -62,3 +62,36 @@ function findMax(arr, max) {
 }
 
 // console.log(findMax([14, 1, 1, 12, 1, 15345345]))
+
+const graph = {
+    A: ["G", "C",],
+    G: ["F"],
+    C: ["D", "E",],
+    F: ["B"],
+    E: ["F"],
+    D: ['F'],
+    B: []
+}
+
+function breadthFirstSearch(graph, start, end) {
+    let arr = []
+    let queue = [[start, 0]]
+    while (queue.length > 0) {
+        const [current, distance] = queue.shift();
+        if (graph[current][0]) {
+            for (let i of graph[current]) {
+                queue.push([i, distance + 1])
+            }
+        } else if (current === end) {
+            arr.push([current, distance])
+            queue.shift()
+        } else if (!graph[current][0] && current !== end) {
+            queue.shift()
+        }
+
+    }
+    arr.sort((a, b) => a[1] - b[1]);
+    return arr[0][1]
+}
+
+console.log(breadthFirstSearch(graph, "A", "B"))
