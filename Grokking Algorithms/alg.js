@@ -94,4 +94,46 @@ function breadthFirstSearch(graph, start, end) {
     return arr[0][1]
 }
 
-console.log(breadthFirstSearch(graph, "A", "B"))
+// console.log(breadthFirstSearch(graph, "A", "B"))
+
+const weightedGraph = {
+    S: [["A", 6], ["B", 2]],
+    A: [["F", 1]],
+    B: [["A", 3], ["F", 5]],
+    F: []
+}
+
+function dijkstra(graph, start, end) {
+    let arr = Object.keys(graph).filter((i) => { return i !== start })
+    // console.log(arr)
+    let table = {}
+    for (let i of arr) {
+        let item = 0;
+        [...graph[start]].forEach((j, idx) => {
+            if (j[0] === i) item = j[1]
+        })
+        table[i] = i === end ? Infinity : item
+    }
+
+    let paths = [...graph[start]].sort((a, b) => { return a[1] - b[1] })
+
+
+    while (paths.length > 0) {
+        let currnetPath = paths.shift()
+        if (currnetPath[1] > table[currnetPath[0]]) currnetPath[1] = table[currnetPath[0]]
+        console.log(table)
+        console.log(currnetPath)
+
+        graph[currnetPath[0]].forEach(i => {
+            if ((currnetPath[1] + i[1]) < table[i[0]]) {
+                table[i[0]] = currnetPath[1] + i[1]
+            }
+        })
+        // console.log(table)
+
+    }
+
+    return table[end]
+}
+
+console.log(dijkstra(weightedGraph, "S", "F"))
